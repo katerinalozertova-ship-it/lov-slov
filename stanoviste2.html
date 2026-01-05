@@ -1,0 +1,98 @@
+
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lov slov – Češtinářská hra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Lov slov</h1>
+    <p class="badge">Češtinářská hra pro 2. stupeň</p>
+  </div>
+
+<div class="card">
+  <h2>Stanoviště 2 – Slovní druhy</h2>
+  <p>Určete slovní druh u každého slova.</p>
+  <table>
+    <tr><td><span class="word-tag">rychle</span></td>
+      <td><select id="s1" class="input">
+        <option value="">— vyber —</option>
+        <option>příslovce</option>
+        <option>přídavné jméno</option>
+        <option>podstatné jméno</option>
+        <option>sloveso</option>
+        <option>spojka</option>
+        <option>předložka</option>
+      </select></td></tr>
+    <tr><td><span class="word-tag">modrý</span></td>
+      <td><select id="s2" class="input">
+        <option value="">— vyber —</option>
+        <option>příslovce</option>
+        <option>přídavné jméno</option>
+        <option>podstatné jméno</option>
+        <option>sloveso</option>
+        <option>spojka</option>
+        <option>předložka</option>
+      </select></td></tr>
+    <tr><td><span class="word-tag">pes</span></td>
+      <td><select id="s3" class="input">
+        <option value="">— vyber —</option>
+        <option>příslovce</option>
+        <option>přídavné jméno</option>
+        <option>podstatné jméno</option>
+        <option>sloveso</option>
+        <option>spojka</option>
+        <option>předložka</option>
+      </select></td></tr>
+    <tr><td><span class="word-tag">a</span></td>
+      <td><select id="s4" class="input">
+        <option value="">— vyber —</option>
+        <option>příslovce</option>
+        <option>přídavné jméno</option>
+        <option>podstatné jméno</option>
+        <option>sloveso</option>
+        <option>spojka</option>
+        <option>předložka</option>
+      </select></td></tr>
+    <tr><td><span class="word-tag">s</span></td>
+      <td><select id="s5" class="input">
+        <option value="">— vyber —</option>
+        <option>příslovce</option>
+        <option>přídavné jméno</option>
+        <option>podstatné jméno</option>
+        <option>sloveso</option>
+        <option>spojka</option>
+        <option>předložka</option>
+      </select></td></tr>
+  </table>
+  <button class="btn" onclick="check2()">Ověřit</button>
+  <div id="fb2" class="feedback"></div>
+  <div id="cw2" class="codeword" style="display:none;">Heslo: <strong>PRÁCE</strong></div>
+</div>
+<script>
+function val(id){ return document.getElementById(id).value; }
+function check2(){
+  const ok = (
+    val('s1')==='příslovce' &&
+    val('s2')==='přídavné jméno' &&
+    val('s3')==='podstatné jméno' &&
+    val('s4')==='spojka' &&
+    val('s5')==='předložka'
+  );
+  const fb = document.getElementById('fb2');
+  const cw = document.getElementById('cw2');
+  if(ok){ fb.textContent = 'Skvělé! Vše je správně.'; fb.className = 'feedback ok'; cw.style.display='block'; }
+  else{ fb.textContent = 'Ještě to není ono – zkuste znovu.'; fb.className = 'feedback bad'; }
+}
+</script>
+
+  <footer>
+    🧭 Tip: Jestli jste sem přišli přes QR kód, po splnění úkolu se vám zobrazí heslo – zapište si ho!
+  </footer>
+</div>
+</body>
+</html>

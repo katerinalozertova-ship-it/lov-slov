@@ -1,0 +1,52 @@
+
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lov slov – Češtinářská hra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Lov slov</h1>
+    <p class="badge">Češtinářská hra pro 2. stupeň</p>
+  </div>
+
+<div class="card">
+  <h2>Tajenka – slož přísloví</h2>
+  <p>Zadejte postupně čtyři hesla získaná na stanovištích. Pokud budou správná, odhalí se celé přísloví.</p>
+  <div style="display:grid; gap:10px; grid-template-columns:1fr; max-width:480px;">
+    <input id="t1" class="input" placeholder="Heslo 1">
+    <input id="t2" class="input" placeholder="Heslo 2">
+    <input id="t3" class="input" placeholder="Heslo 3">
+    <input id="t4" class="input" placeholder="Heslo 4">
+  </div>
+  <div class="hr"></div>
+  <button class="btn" onclick="checkTajenku()">Ověřit tajenku</button>
+  <div id="fbT" class="feedback"></div>
+  <div id="result" class="card" style="display:none;">
+    <h3>Správně!</h3>
+    <p>Přísloví: <strong>Bez práce nejsou koláče</strong> 🎉</p>
+  </div>
+</div>
+<script>
+function norm(s){ return s.trim().toLowerCase(); }
+function checkTajenku(){
+  const ok = (norm(document.getElementById('t1').value)==='bez' &&
+              norm(document.getElementById('t2').value)==='práce' &&
+              norm(document.getElementById('t3').value)==='nejsou' &&
+              norm(document.getElementById('t4').value)==='koláče');
+  const fb = document.getElementById('fbT'); const res = document.getElementById('result');
+  if(ok){ fb.textContent = 'Skvělé! Tajenka sedí.'; fb.className='feedback ok'; res.style.display='block'; }
+  else{ fb.textContent = 'Ještě to není ono – zkuste upravit hesla.'; fb.className='feedback bad'; res.style.display='none'; }
+}
+</script>
+
+  <footer>
+    🧭 Tip: Jestli jste sem přišli přes QR kód, po splnění úkolu se vám zobrazí heslo – zapište si ho!
+  </footer>
+</div>
+</body>
+</html>

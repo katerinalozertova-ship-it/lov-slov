@@ -1,0 +1,60 @@
+
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lov slov – Češtinářská hra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Lov slov</h1>
+    <p class="badge">Češtinářská hra pro 2. stupeň</p>
+  </div>
+
+<div class="card">
+  <h2>Stanoviště 3 – Synonyma</h2>
+  <p>Vyberte správné synonymum (slovo podobného významu).</p>
+  <form id="quiz3">
+    <p>1) <strong>neveselý</strong>:
+      <label><input type="radio" name="q1" value="smutný"> smutný</label>
+      <label><input type="radio" name="q1" value="veselý"> veselý</label>
+      <label><input type="radio" name="q1" value="rychlý"> rychlý</label>
+    </p>
+    <p>2) <strong>chytrý</strong>:
+      <label><input type="radio" name="q2" value="inteligentní"> inteligentní</label>
+      <label><input type="radio" name="q2" value="hloupý"> hloupý</label>
+      <label><input type="radio" name="q2" value="temný"> temný</label>
+    </p>
+    <p>3) <strong>velký</strong>:
+      <label><input type="radio" name="q3" value="rozsáhlý"> rozsáhlý</label>
+      <label><input type="radio" name="q3" value="malý"> malý</label>
+      <label><input type="radio" name="q3" value="krátký"> krátký</label>
+    </p>
+    <button class="btn" type="button" onclick="check3()">Ověřit</button>
+  </form>
+  <div id="fb3" class="feedback"></div>
+  <div id="cw3" class="codeword" style="display:none;">Heslo: <strong>NEJSOU</strong></div>
+</div>
+<script>
+function check3(){
+  const ok = (
+    document.querySelector('input[name=q1]:checked')?.value === 'smutný' &&
+    document.querySelector('input[name=q2]:checked')?.value === 'inteligentní' &&
+    document.querySelector('input[name=q3]:checked')?.value === 'rozsáhlý'
+  );
+  const fb = document.getElementById('fb3');
+  const cw = document.getElementById('cw3');
+  if(ok){ fb.textContent = 'Skvělé! Vše je správně.'; fb.className = 'feedback ok'; cw.style.display='block'; }
+  else{ fb.textContent = 'Ještě to není ono – zkuste znovu.'; fb.className = 'feedback bad'; }
+}
+</script>
+
+  <footer>
+    🧭 Tip: Jestli jste sem přišli přes QR kód, po splnění úkolu se vám zobrazí heslo – zapište si ho!
+  </footer>
+</div>
+</body>
+</html>

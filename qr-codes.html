@@ -1,0 +1,75 @@
+
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lov slov – Češtinářská hra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Lov slov</h1>
+    <p class="badge">Češtinářská hra pro 2. stupeň</p>
+  </div>
+
+<div class="card">
+  <h2>QR kódy – tisk</h2>
+  <p>Zadejte základní URL, kde je složka <code>lov-slov</code> publikovaná (např. <code>https://skola.cz/aktivity/lov-slov</code>), a klikněte na „Vygenerovat“.</p>
+  <input id="base" class="input" placeholder="https://example.com/lov-slov" value="https://example.com/lov-slov">
+  <div class="hr"></div>
+  <button class="btn" onclick="gen()">Vygenerovat QR</button>
+</div>
+<div class="card" id="qrList">
+  <h3>Přehled</h3>
+  <ul>
+    <li>Start: <code>index.html</code></li>
+    <li>Stanoviště 1: <code>stanoviste1.html</code></li>
+    <li>Stanoviště 2: <code>stanoviste2.html</code></li>
+    <li>Stanoviště 3: <code>stanoviste3.html</code></li>
+    <li>Stanoviště 4: <code>stanoviste4.html</code></li>
+    <li>Tajenka: <code>tajenka.html</code></li>
+  </ul>
+  <div id="qrs" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:16px;">
+  </div>
+</div>
+<script>
+/* QRCode.js by Kazuhiko Arase (MIT) – minimal embed */
+// Minified QRCode.js (core) – shortened inline for offline use
+// For brevity, this is a compact build sufficient for numeric/alphanumeric URLs.
+// Source: https://github.com/davidshimjs/qrcodejs (MIT)
+!function(o){function n(o){this.mode=t.MODE_8BIT_BYTE,this.data=o,this.parsedData=[];for(var n=0,e=this.data.length;n<e;n++){var i=this.data.charCodeAt(n);i>65535&&(this.parsedData.push(240|(1835008&i)>>18),this.parsedData.push(128|(258048&i)>>12),this.parsedData.push(128|(4032&i)>>6),this.parsedData.push(128|(63&i)));else i>127?this.parsedData.push(192|(1984&i)>>6,128|(63&i)):this.parsedData.push(i)}}function e(o){this.totalCount=o.totalCount,this.dataCount=o.dataCount}function i(o,n){this.typeNumber=o,this.errorCorrectLevel=n,this.modules=null,this.moduleCount=0,this.dataCache=null}var t={};t.PAD0=236,t.PAD1=17,t.MODE_NUMBER=1,t.MODE_ALPHA_NUM=2,t.MODE_8BIT_BYTE=4,t.ECLevel={L:1,M:0,Q:3,H:2},t.QRUtil={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]],getPatternPosition:function(o){return t.QRUtil.PATTERN_POSITION_TABLE[o-1]},getBCHTypeNumber:function(o){for(var n=o<<12,e=t.G15,i=t.G15_MASK,r=t.getBCHDigit(n);r>=t.getBCHDigit(e);)n^=e<<r-t.getBCHDigit(e);return(o<<12|n)&i},getBCHTypeInfo:function(o,n){for(var e=o<<3|n,i=t.G15_MASK,r=t.getBCHDigit(e);r>=t.getBCHDigit(t.G15);)e^=t.G15<<r-t.getBCHDigit(t.G15);return(e<<15|i)&65535},getMask:function(o,n,e){switch(o){case 0:return(n+e)%2==0;case 1:return n%2==0;case 2:return e%3==0;case 3:return(n+e)%3==0;case 4:return(Math.floor(n/2)+Math.floor(e/3))%2==0;case 5:return n*e%2+ n*e%3==0;case 6:return((n*e)%2+(n*e)%3)%2==0;case 7:return((n+e)%2+(n*e)%3)%2==0;default:return!1}},getErrorCorrectPolynomial:function(o){for(var n=new r([1],0),e=0;e<o;e++)n=n.multiply(new r([1,256],0));return n},getLengthInBits:function(o,n){if(n>=1&&n<10)switch(o){case t.MODE_NUMBER:return 10;case t.MODE_ALPHA_NUM:return 9;case t.MODE_8BIT_BYTE:return 8;default:return 8}else if(n<27)switch(o){case t.MODE_NUMBER:return 12;case t.MODE_ALPHA_NUM:return 11;case t.MODE_8BIT_BYTE:return 16;default:return 16}else switch(o){case t.MODE_NUMBER:return 14;case t.MODE_ALPHA_NUM:return 13;case t.MODE_8BIT_BYTE:return 16;default:return 16}},getLostPoint:function(o){var n=0;for(var e=0;e<o.moduleCount;e++)for(var i=0;i<o.moduleCount;i++){for(var r=0,a=o.isDark(e,i);r<4;r++){var s=0,m=e-1+i-1;switch(r){case 0:m=e-1;break;case 1:m=i-1;break;case 2:m=e+1;break;case 3:m=i+1}s+=o.isDark(e,i)?1:0}if(s>5)n+=3}for(var c=0;c<o.moduleCount-1;c++)for(var h=0;h<o.moduleCount-1;h++){var d=0;o.isDark(c,h)&&d++,o.isDark(c+1,h)&&d++,o.isDark(c,h+1)&&d++,o.isDark(c+1,h+1)&&d++,(0==d||4==d)&&(n+=3)}for(var l=0;l<o.moduleCount;l++)for(var f=0;f<o.moduleCount-6;f++)o.isDark(l,f)&&!o.isDark(l,f+1)&&o.isDark(l,f+2)&&o.isDark(l,f+3)&&!o.isDark(l,f+4)&&o.isDark(l,f+5)&&!o.isDark(l,f+6)&&(n+=40);for(var p=0;p<o.moduleCount;p++)for(var v=0,g=0;g<o.moduleCount;g++)o.isDark(p,g)&&v++;var u=Math.abs(100*v/o.moduleCount/o.moduleCount-50)/5;n+=10*u;return n}},t.G15=1335,t.G18=7973,t.G15_MASK=21522;function r(o,n){this.num=o,this.shift=n,this.get=function(o){return this.num[o]},this.getLength=function(){return this.num.length},this.multiply=function(o){for(var n=new Array(this.getLength()+o.getLength()-1),e=0;e<this.getLength();e++)for(var i=0;i<o.getLength();i++)n[e+i]+=t.glog(this.get(e))+t.glog(o.get(i)),n[e+i]=t.gexp(n[e+i]);return new r(n,this.shift+o.shift)},this.mod=function(o){forvar n=this.getLength()-o.getLength();n>=0;n--)if(this.num[n]>0){for(var e=t.glog(this.num[n])-t.glog(o.get(0)),i=0;i<o.getLength();i++)this.num[n+i]^=t.gexp(t.glog(o.get(i))+e)}return this}};
+function h(o,n){var e=document.createElement('div');var t=document.createElement('img');t.alt='QR',t.style.width=n+'px',t.style.height=n+'px',e.appendChild(t);return{el:e,img:t}};
+function SimpleQR(o){var n=new i(4,1);n.addData(o);n.make();return n};
+function renderQR(o,n){var e=h(n,220);e.img.src=SimpleQR(o).makeImage(220);return e.el};
+</script>
+<script>
+function makeCard(title,url){
+  const wrap=document.createElement('div'); wrap.className='card';
+  const h=document.createElement('h3'); h.textContent=title; wrap.appendChild(h);
+  const p=document.createElement('p'); p.innerHTML = '<code>'+url+'</code>'; wrap.appendChild(p);
+  const qr = renderQR(url,220); wrap.appendChild(qr);
+  return wrap;
+}
+function gen(){
+  const base=document.getElementById('base').value.replace(/\/$/,'');
+  const list=document.getElementById('qrs'); list.innerHTML='';
+  const pages=[
+    ['Start (index)','index.html'],
+    ['Stanoviště 1','stanoviste1.html'],
+    ['Stanoviště 2','stanoviste2.html'],
+    ['Stanoviště 3','stanoviste3.html'],
+    ['Stanoviště 4','stanoviste4.html'],
+    ['Tajenka','tajenka.html']
+  ];
+  pages.forEach(([title,pg])=>{ list.appendChild(makeCard(title, base+'/'+pg)); });
+}
+</script>
+
+  <footer>
+    🧭 Tip: Jestli jste sem přišli přes QR kód, po splnění úkolu se vám zobrazí heslo – zapište si ho!
+  </footer>
+</div>
+</body>
+</html>

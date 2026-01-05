@@ -1,0 +1,30 @@
+
+/* Stylování pro hru Lov slov */
+:root { --bg:#f7fbff; --accent:#0068d9; --ok:#2e7d32; --bad:#c62828; --card:#ffffff; --muted:#6b7280; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Noto Sans Czech", sans-serif; background: var(--bg); color:#111; }
+.container { max-width: 900px; margin: 0 auto; padding: 24px; }
+.card { background: var(--card); border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.08); padding: 24px; margin: 16px 0; }
+h1, h2, h3 { color: var(--accent); margin: 0 0 8px; }
+p { line-height: 1.6; }
+.btn { background: var(--accent); color: white; padding: 10px 16px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; }
+.btn:disabled { background: #9dbcf1; cursor: not-allowed; }
+.btn.secondary { background:#fff; color: var(--accent); border: 2px solid var(--accent); }
+.badge { display:inline-block; background:#eef6ff; color:var(--accent); padding:4px 10px; border-radius:999px; font-weight:600; font-size: 0.9rem; margin-bottom:8px; }
+.input { padding: 8px 12px; border: 2px solid #e5e7eb; border-radius: 10px; width: 100%; font-size: 1rem; }
+select.input { width: auto; }
+.feedback { margin-top: 12px; font-weight: 600; }
+.feedback.ok { color: var(--ok); }
+.feedback.bad { color: var(--bad); }
+.word-tag { display:inline-block; background:#f3f4f6; padding:6px 10px; border-radius:8px; margin:4px; }
+.hr { height: 1px; background:#e5e7eb; margin: 16px 0; }
+footer { margin-top: 24px; color: var(--muted); font-size: .9rem; }
+.codeword { font-size: 1.6rem; font-weight: 800; color: var(--ok); }
+.nav { display:flex; gap: 8px; flex-wrap: wrap; }
+.nav a { text-decoration: none; }
+
+/* Buttons list for station 4 */
+.words { display:flex; flex-wrap:wrap; gap:10px; margin: 12px 0; }
+.words button { background:#f3f4f6; color:#111; border:2px solid #d1d5db; }
+#builtSentence { min-height: 42px; padding: 8px 12px; background: #fff; border: 2px dashed #d1d5db; border-radius: 10px; }

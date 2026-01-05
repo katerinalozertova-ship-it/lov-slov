@@ -1,0 +1,62 @@
+
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lov slov – Češtinářská hra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Lov slov</h1>
+    <p class="badge">Češtinářská hra pro 2. stupeň</p>
+  </div>
+
+<div class="card">
+  <h2>Stanoviště 1 – Pravopis: vyber správně</h2>
+  <p>Vyberte v každé větě správnou možnost.</p>
+  <form id="quiz1">
+    <p>1) Včera jsme <strong>___</strong> na hřišti. 
+      <label><input type="radio" name="q1" value="byli"> byli</label> 
+      <label><input type="radio" name="q1" value="bily"> bily</label>
+    </p>
+    <p>2) Tatínek <strong>___</strong> dort. 
+      <label><input type="radio" name="q2" value="upekl"> upekl</label> 
+      <label><input type="radio" name="q2" value="upek"> upek</label>
+    </p>
+    <p>3) Auto <strong>___</strong> před školou. 
+      <label><input type="radio" name="q3" value="stoji"> stojí</label> 
+      <label><input type="radio" name="q3" value="stoji-y"> stojý</label>
+    </p>
+    <p>4) Nemám rád <strong>___</strong>. 
+      <label><input type="radio" name="q4" value="zimu"> zimu</label> 
+      <label><input type="radio" name="q4" value="zimu-w"> zimů</label>
+    </p>
+    <button class="btn" type="button" onclick="check1()">Ověřit</button>
+  </form>
+  <div id="fb1" class="feedback"></div>
+  <div id="cw1" class="codeword" style="display:none;">Heslo: <strong>BEZ</strong></div>
+</div>
+<script>
+function check1(){
+  const ok = (
+    document.querySelector('input[name=q1]:checked')?.value === 'byli' &&
+    document.querySelector('input[name=q2]:checked')?.value === 'upekl' &&
+    document.querySelector('input[name=q3]:checked')?.value === 'stoji' &&
+    document.querySelector('input[name=q4]:checked')?.value === 'zimu'
+  );
+  const fb = document.getElementById('fb1');
+  const cw = document.getElementById('cw1');
+  if(ok){ fb.textContent = 'Skvělé! Vše je správně.'; fb.className = 'feedback ok'; cw.style.display='block'; }
+  else{ fb.textContent = 'Ještě to není ono – zkuste znovu.'; fb.className = 'feedback bad'; }
+}
+</script>
+
+  <footer>
+    🧭 Tip: Jestli jste sem přišli přes QR kód, po splnění úkolu se vám zobrazí heslo – zapište si ho!
+  </footer>
+</div>
+</body>
+</html>

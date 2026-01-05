@@ -1,0 +1,54 @@
+
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lov slov – Češtinářská hra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Lov slov</h1>
+    <p class="badge">Češtinářská hra pro 2. stupeň</p>
+  </div>
+
+<div class="card">
+  <h2>Stanoviště 4 – Sestav větu</h2>
+  <p>Poskládejte slova do správného pořadí tak, aby vznikla gramaticky správná věta.</p>
+  <div class="words" id="words"></div>
+  <div id="builtSentence"></div>
+  <div class="hr"></div>
+  <button class="btn" id="checkBtn" onclick="check4()">Ověřit</button>
+  <button class="btn secondary" onclick="reset4()">Reset</button>
+  <div id="fb4" class="feedback"></div>
+  <div id="cw4" class="codeword" style="display:none;">Heslo: <strong>KOLÁČE</strong></div>
+</div>
+<script>
+const target = ['Dnes','žáci','četli','ukázku','ve','škole'];
+let pool = [...target];
+let built = [];
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()* (i+1)); [a[i],a[j]]=[a[j],a[i]]; } }
+function render(){
+  const w = document.getElementById('words'); w.innerHTML='';
+  pool.forEach((word,idx)=>{ const b=document.createElement('button'); b.className='btn'; b.textContent=word; b.onclick=()=>{ built.push(word); pool.splice(idx,1); render(); showBuilt(); }; w.appendChild(b); });
+}
+function showBuilt(){ document.getElementById('builtSentence').textContent = built.join(' '); }
+function check4(){
+  const ok = built.length===target.length && built.every((w,i)=>w===target[i]);
+  const fb = document.getElementById('fb4');
+  const cw = document.getElementById('cw4');
+  if(ok){ fb.textContent = 'Výborně! Věta je správně: "'+built.join(' ')+'"'; fb.className='feedback ok'; cw.style.display='block'; }
+  else{ fb.textContent = 'Zkuste to ještě – něco je v jiném pořadí.'; fb.className='feedback bad'; }
+}
+function reset4(){ pool=[...target]; built=[]; render(); showBuilt(); }
+shuffle(pool); render(); showBuilt();
+</script>
+
+  <footer>
+    🧭 Tip: Jestli jste sem přišli přes QR kód, po splnění úkolu se vám zobrazí heslo – zapište si ho!
+  </footer>
+</div>
+</body>
+</html>
